@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ICOSTHASS 2026 | Event Registration</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Poppins', sans-serif; background-color: #f9f9ff; }
+.hero { background: linear-gradient(135deg,#4b0082,#6a0dad); color:white; padding:60px 0; }
+.hero img { border-radius:12px; max-height:280px; object-fit:cover; }
+.event-card { background:white; border-radius:16px; padding:30px; box-shadow:0 10px 30px rgba(75,0,130,0.15); margin-top:-80px; }
+.btn-purple { background-color:#6a0dad; color:white; border:none; }
+.btn-purple:hover { background-color:#4b0082; }
+footer { text-align:center; padding:30px; color:#666; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-md-6">
+<h1 class="fw-bold">ICOSTHASS 2026</h1>
+<p class="lead">International Conference on Science, Technology, Humanities and Social Sciences</p>
+<p><strong>📍 Bucharest, Romania</strong></p>
+</div>
+<div class="col-md-6 text-center">
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" class="img-fluid">
+</div>
+</div>
+</div>
+</section>
+
+<section class="container">
+<div class="event-card">
+<div class="row">
+<div class="col-md-6">
+<h3>About the Event</h3>
+<p>ICOSTHASS-2026 brings together researchers, academics, and professionals.</p>
+</div>
+<div class="col-md-6">
+<h3 class="mb-3">Register</h3>
+<form id="registrationForm">
+<input id="name" class="form-control mb-3" placeholder="Full Name" required>
+<input id="email" type="email" class="form-control mb-3" placeholder="Email" required>
+<input id="organization" class="form-control mb-3" placeholder="Organization">
+<select id="role" class="form-select mb-3">
+<option>Attendee</option>
+<option>Speaker</option>
+<option>Researcher</option>
+</select>
+<button type="submit" class="btn btn-purple w-100">Register</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<footer>© 2026 ICOSTHASS</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "TVOJ_API_KEY",
+  authDomain: "icosthass-event.firebaseapp.com",
+ databaseURL: "https://icosthass-event-default-rtdb.firebaseio.com",
+  projectId: "icosthass-event",
+  storageBucket: "icosthass-event.appspot.com",
+  messagingSenderId: "TVOJ_SENDER_ID",
+  appId: "TVOJ_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const data = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    organization: document.getElementById("organization").value,
+    role: document.getElementById("role").value,
+    createdAt: new Date().toISOString()
+  };
+  console.log("Sending:", data); 
+
+  push(ref(db, "registrations"), data)
+    .then(() => { alert("Uspješno ste se prijavili 🎉"); form.reset(); })
+    .catch(err => { console.error(err); alert("Greška pri upisu!"); });
+});
+</script>
+
+</body>
+</html>
